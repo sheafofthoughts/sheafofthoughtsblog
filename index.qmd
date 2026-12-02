@@ -48,23 +48,16 @@ Topic
 
 ::: {.category-card}
 ::: {.category-card-top}
-Level
+Topic
 :::
-### [Beginner](posts.html#category=Beginner)
-:::
-
-::: {.category-card}
-::: {.category-card-top}
-Level
-:::
-### [Intermediate](posts.html#category=Intermediate)
+### [Arithmetic Geometry](posts.html#category=Arithmetic%20Geometry)
 :::
 
 ::: {.category-card}
 ::: {.category-card-top}
 Level
 :::
-### [Advanced](posts.html#category=Advanced)
+### [Introductory](posts.html#category=Introductory)
 :::
 
 :::

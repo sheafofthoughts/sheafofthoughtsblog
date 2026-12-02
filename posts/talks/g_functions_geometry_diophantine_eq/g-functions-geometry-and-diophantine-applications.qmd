@@ -1,0 +1,390 @@
+---
+title: "G-functions, geometry, and Diophantine applications"
+date: "2026-12-02"
+description: "From algebraic de Rham cohomology and periods to G-functions and a Diophantine finiteness argument."
+lang: en
+categories: [Arithmetic Geometry]
+toc: true
+format:
+  html:
+    html-math-method: mathjax
+---
+
+# Introduction
+
+This post grew out of a talk I gave about my master's thesis, and the question I want to explore here is how periods and G-functions can give a finiteness result for rational points on the curve 
+$$
+	C\colon y^3=z^3-91
+$$
+We'll use Chapters I and II for the theory of G-functions and Chapter VII for the finiteness argument, following Yves André's [*G-Functions and Geometry* (Aspects of Mathematics E13, Vieweg, 1989)](https://doi.org/10.1007/978-3-663-14108-2).
+
+::: {#prp-rational-points .theorem}
+
+## Yves André, 1989
+
+There are only finitely many rational points $(y,z)$ on $C$ such that no prime $p\equiv1\pmod3$ divides the denominator of $z$.
+
+:::
+
+@prp-rational-points is a special case of André’s theorem on superelliptic curves, where he also gives an explicit bound for the height of $z$. [*G-Functions and Geometry*, Chapter VII, §6.2, Theorem 1, pp. 140–141](https://doi.org/10.1007/978-3-663-14108-2)
+
+Since an integral $z$ has denominator $1$, @prp-rational-points recovers the finiteness of integral solutions given by Siegel's theorem and goes further by allowing rational points for which no prime congruent to $1$ modulo $3$ divides the denominator of $z$.
+
+What makes the denominator condition interesting here is that $C$ itself has infinitely many rational points, since $(-3,4)$ has infinite order by the Nagell–Lutz theorem when we take the rational point at infinity as the origin. Furthermore, the smooth projective completion has genus $1$, so Faltings' theorem gives no finiteness statement for this curve.
+
+We will see how periods give rise to differential equations by looking at the Legendre family, and then use a relation between G-function values to bound the height of the points in @prp-rational-points, which will give finiteness by Northcott's theorem.
+
+# Algebraic de Rham cohomology and the Gauss–Manin connection
+
+::: {.definition}
+
+**Definition:**
+Let $X$ be a smooth proper variety over a field $k$ of characteristic $0$. Its *algebraic de Rham cohomology* is the hypercohomology $H^i_{\mathrm{dR}}(X/k):=H^i\bigl(R\Gamma(X,\Omega^\bullet_{X/k})\bigr)$ of the de Rham complex $\Omega^\bullet_{X/k}$.
+
+For a smooth proper morphism $f:X\longrightarrow S$, the *relative de Rham cohomology sheaves* are $\mathcal{H}^i_{\mathrm{dR}}(X/S):=H^i\bigl(Rf_*(\Omega^\bullet_{X/S})\bigr)$.
+
+:::
+
+::: {#exm-derham-curves}
+
+For a smooth projective geometrically connected curve $X$ of genus $g$ over $k$, we have isomorphisms of $k$-vector spaces
+
+$$
+H^i_{\mathrm{dR}}(X/k)\cong
+\begin{cases}
+    k & i=0,2,\\
+    k^{2g} & i=1,\\
+    0 & \text{otherwise}.
+\end{cases}
+$$
+
+:::
+
+This follows from the Hodge–de Rham spectral sequence. In this case our main interest is $H^1_{\mathrm{dR}}$.
+
+::: {#thm-derham-betti}
+
+## Alexander Grothendieck, 1966
+
+Let $k\subset\mathbb C$ and let $X$ be smooth and proper over $k$. There is a canonical isomorphism
+
+$$
+\begin{aligned}
+    P_X:\ H^i_{\mathrm{dR}}(X/k)\otimes_k\mathbb C
+    &\xrightarrow{\sim}
+    H^i_{\mathrm{Betti}}(X_{\mathbb C}^{\mathrm{an}},\mathbb Q)
+    \otimes_{\mathbb Q}\mathbb C,\\[4pt]
+    [\omega]\otimes c
+    &\longmapsto
+    \left([\gamma]\longmapsto c\int_\gamma\omega\right).
+\end{aligned}
+$$
+
+:::
+
+Periods arise by writing @thm-derham-betti as a matrix. Choose a de Rham basis $([\omega_j])$ over $k$ and a rational homology basis $([\gamma_i])$. In the Betti cohomology basis dual to $([\gamma_i])$, the $(i,j)$ entry of the comparison matrix is $\int_{\gamma_i}\omega_j$. These entries are the periods. 
+
+::: {.definition}
+
+**Definition:**
+A *period* of a smooth projective variety $X$ over $\overline{\mathbb Q}$ is a number $\int_\gamma\omega$, where $[\omega]\in H^i_{\mathrm{dR}}(X/\overline{\mathbb Q})$ and $[\gamma]\in H_i(X^{\mathrm{an}},\mathbb Q)$.
+
+:::
+
+To understand how periods vary in families, we introduce connections.
+
+::: {.definition}
+
+**Definition:**
+Let $f:X\longrightarrow S$ be a morphism of schemes and let $\mathcal F$ be an $\mathcal O_X$-module. A *connection* is a morphism $\nabla:\mathcal F\longrightarrow\mathcal F\otimes\Omega^1_{X/S}$ of $f^{-1}\mathcal O_S$-modules satisfying $\nabla(am)=a\nabla(m)+m\,d(a)$ for local sections $a\in\mathcal O_X(U)$ and $m\in\mathcal F(U)$.
+
+:::
+
+When $f:X\longrightarrow S$ is smooth and proper and $S$ is smooth over $k$, the relative de Rham cohomology sheaves carry the *Gauss–Manin connection*
+
+$$
+\nabla_{\mathrm{GM}}:\mathcal H^i_{\mathrm{dR}}(X/S)
+\longrightarrow\mathcal H^i_{\mathrm{dR}}(X/S)\otimes\Omega^1_{S/k}.
+$$
+
+The Gauss–Manin connection tells us how cohomology classes and their periods change as we move from one fiber to another. As long as we move within the same fiber, the parameter on $S$ stays fixed, so there is no variation for this connection to measure. 
+
+# Geometric differential equations and G-functions
+
+Let $f:\mathcal X\longrightarrow S$ be a smooth proper morphism of relative dimension $1$, with geometrically connected fibers of genus $g$, and let $S\subset\mathbb A^1_{\overline{\mathbb Q}}$ be open with coordinate $\lambda$. We are studying a family of curves $X_\lambda=f^{-1}(\lambda)$. Write $\mathcal H=\mathcal H^1_{\mathrm{dR}}(\mathcal X/S)$. Evaluating $\nabla_{\mathrm{GM}}\omega$ on the vector field $\partial/\partial\lambda$ gives the derivative $D_\lambda\omega=\nabla_{\mathrm{GM},\partial/\partial\lambda}\omega$ of a section $\omega$ of $\mathcal H$ in the direction in which the parameter changes.
+
+Over the function field $K=\overline{\mathbb Q}(\lambda)$, $\mathcal H$ has rank $2g$ by @exm-derham-curves. The $2g+1$ classes $\omega,D_\lambda\omega,\ldots,D_\lambda^{2g}\omega$ are therefore linearly dependent over $K$. Clearing denominators, we get
+
+$$
+\sum_{i=0}^{2g}y_i D_\lambda^i\omega=0,
+\qquad y_i\in\overline{\mathbb Q}[\lambda]\quad\text{(not all zero)}.
+$$ {#eq-relation}
+
+Choose a locally constant family of homology classes $\gamma_\lambda$. The corresponding period is the function
+
+$$
+F(\lambda)=\int_{\gamma_\lambda}\omega_\lambda.
+$$
+
+Locally on $S^{\mathrm{an}}$,
+
+$$
+\frac{d}{d\lambda}\int_{\gamma_\lambda}\omega_\lambda
+=\int_{\gamma_\lambda}
+\left(D_\lambda\omega\right)_\lambda.
+$$
+
+Thus @eq-relation gives the differential equation
+
+$$
+\sum_{i=0}^{2g}y_i\frac{d^iF}{d\lambda^i}=0.
+$$
+
+This is what we wanted to obtain. The equation describes how the periods change as we vary $\lambda$ and pass from one fiber to the next.
+
+::: {.definition}
+
+**Definition:**
+An operator of least possible order obtained in this way from a de Rham class is called a *Picard–Fuchs operator*. The same construction applies to relative de Rham cohomology in other degrees for smooth proper families.
+
+:::
+
+::: {.definition}
+
+**Definition:**
+A non-zero differential operator $L$ over $k(z)$, where $k$ is a number field, is of *geometric origin* if it is a product of factors of Picard–Fuchs operators in $k(z)[\frac{d}{dz}]$.
+
+:::
+
+::: {#thm-andre-geometric-origin}
+
+## Yves André, 1989
+
+If $L$ is a differential operator of geometric origin and $y\in\overline{\mathbb Q}[[\lambda]]$ satisfies $Ly=0$, then $y$ is a G-function.
+
+:::
+
+This is Theorem B of André's book. The point is that a differential equation coming from geometry imposes arithmetic bounds on the coefficients of its algebraic power-series solutions. Those bounds are exactly what enters in the next definition.
+
+::: {.definition}
+
+**Definition:**
+A power series $G(x)=\sum_{m\geq0}a_mx^m\in\overline{\mathbb Q}[[x]]$ with coefficients in a number field is a *G-function* if a non-zero operator in $\mathbb Q[x,\frac{d}{dx}]$ annihilates it and there is a constant $C\geq1$ such that, for every $m\geq0$,
+
+1. $|\sigma(a_m)|\leq C^{m+1}$ for every $\sigma\in\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)$.
+2. The least positive integer $d_m$ for which $d_ma_0,\ldots,d_ma_m$ are algebraic integers satisfies $d_m\leq C^{m+1}$.
+
+:::
+
+The two bounds express at most exponential growth of conjugates and common denominators. It is natural to ask for the converse to @thm-andre-geometric-origin. Does every G-function come from geometry? This remains open in general.
+
+::: {#cnj-bombieri-dwork}
+
+## Bombieri–Dwork conjecture
+
+The minimal annihilating operator of a non-zero G-function is of geometric origin.
+
+:::
+
+# The Legendre family
+
+The main example is
+
+$$
+E_\lambda:\quad y^2=P(x):=x(x-1)(x-\lambda).
+$$
+
+It is realized as a smooth projective family $\mathcal X\longrightarrow S$, where
+
+$$
+\begin{gathered}
+    R=\overline{\mathbb Q}[\lambda,\lambda^{-1},(\lambda-1)^{-1}],
+    \qquad S=\operatorname{Spec}(R),\\[4pt]
+    \mathcal X=\operatorname{Proj}\left(
+    \frac{R[x,y,z]}{(y^2z-x(x-z)(x-\lambda z))}\right).
+\end{gathered}
+$$
+
+For $0<\lambda<1$, consider the cycle $\gamma_\lambda$ that goes from $0$ to $\lambda$ on the sheet where $y=\sqrt{P(x)}>0$ and returns on the other sheet. As $\lambda$ moves, the branch point at $x=\lambda$ moves with it, and we follow the same homology class through the family.
+
+We focus on $\omega=dx/y$. The periods of $x\omega$ can be recovered from those of $\omega$ and their first derivatives. Indeed, as de Rham classes,
+$$
+[x\omega]=\lambda[\omega]+2\lambda(\lambda-1)D_\lambda[\omega].
+$$
+One can check the identity by differentiating $y/(x-\lambda)$ in the fiber to account for the exact differential. Thus $x\omega$ supplies no additional period function once we know the variation of the periods of $\omega$. These periods satisfy the Picard–Fuchs equation
+$$
+\lambda(1-\lambda)\frac{d^2F}{d\lambda^2}
++(1-2\lambda)\frac{dF}{d\lambda}-\frac14F=0.
+$$
+
+To compute the solution holomorphic at $\lambda=0$ with $F(0)=1$, integrate the class $[\omega]$ over $\gamma_\lambda$. Both sheets contribute equally. Substituting $x=\lambda t$ gives
+$$
+F(\lambda)=\frac{1}{2\pi}\int_{\gamma_\lambda}\omega
+=\frac{1}{\pi}\int_0^1\frac{dt}{\sqrt{t(1-t)}\sqrt{1-\lambda t}}.
+$$
+Expanding $(1-\lambda t)^{-1/2}$ by the binomial theorem and integrating term by term gives a factor $\binom{2m}{m}/4^m$ from the expansion and a second identical factor from the normalized beta integral
+$$
+\frac1\pi\int_0^1 t^{m-\frac12}(1-t)^{-\frac12}\,dt
+=\frac{\binom{2m}{m}}{4^m}.
+$$
+Consequently,
+$$
+F(\lambda)=\sum_{m\geq0}\binom{2m}{m}^{\!2}\frac{\lambda^m}{16^m}
+={}_2F_1\!\left(\tfrac12,\tfrac12;1;\lambda\right).
+$$
+
+For generalized hypergeometric functions with rational parameters, we know that the Bombieri–Dwork conjecture holds.
+
+::: {#thm-hypergeometric-origin}
+
+## Yves André, 1989
+
+If all the parameters $a_i,b_j$ are rational and no $b_j$ is a non-positive integer, the generalized hypergeometric series $\!{}_{r}F_{r-1}(\mathbf a;\mathbf b;z)$ is a G-function annihilated by a Picard–Fuchs operator.
+
+:::
+
+
+For $\lambda\in\mathbb Q\setminus\{0,1\}$ and an odd prime $p$ of good reduction, recall
+
+$$
+a_p(E_\lambda)=1+p-\#\overline E_\lambda(\mathbb F_p).
+$$
+
+The number $a_p(E_\lambda)$ is the trace of geometric Frobenius on the first $\ell$-adic cohomology of the reduction. By the Lefschetz trace formula, for any prime $\ell\ne p$,
+$$
+a_p(E_\lambda)=\operatorname{Tr}\left(\operatorname{Frob}_p^{\mathrm{geom}}\mid
+H^1_{\mathrm{\acute{e}t}}(\overline E_\lambda\times_{\mathbb F_p}
+\overline{\mathbb F}_p,\mathbb Q_\ell)\right).
+$$
+
+::: {#prp-deuring-igusa .theorem}
+
+## Max Deuring, 1941, and Jun-ichi Igusa, 1958
+
+For $\lambda\in\mathbb Q\setminus\{0,1\}$ and an odd prime $p$ of good reduction, one has
+
+$$
+a_p(E_\lambda)\equiv(-1)^{\frac{p-1}{2}}
+\sum_{m=0}^{\frac{p-1}{2}}\binom{2m}{m}^{\!2}
+\frac{\lambda^m}{16^m}\pmod p.
+$$
+
+:::
+
+What is striking about this congruence is that a period coming from the de Rham cohomology of the family gives, after truncation, the Frobenius trace modulo $p$ on the $\ell$-adic cohomology of the reduction (see [Zagier, §6, Example 2, p. 751](https://people.mpim-bonn.mpg.de/zagier/files/doi/10.4171/176-1/33/HirzebruchLectureECM2016.pdf#page=35) for more details).
+
+# The Diophantine application
+
+We now want to bound the height of the parameters that come from rational points on $C$. Once we have a uniform bound, Northcott's theorem will give finitely many parameters, since all of them have degree $1$ over $\mathbb Q$.
+
+::: {.definition}
+
+**Definition:**
+For a number field $K$ and $\zeta\in K$, define the *absolute logarithmic height* by
+
+$$
+\operatorname{ht}(\zeta)=\frac{1}{[K:\mathbb Q]}
+\sum_{v\in\Sigma(K)}[K_v:\mathbb Q_w]\log\max\{1,|\zeta|_v\},
+$$
+
+where $\Sigma(K)$ is the set of places of $K$, $w$ is the place of $\mathbb Q$ below $v$, and $|\cdot|_v$ extends the usual absolute value at $w$. The weights make the height independent of the choice of $K$ containing $\zeta$.
+
+:::
+
+::: {#thm-northcott}
+
+## Douglas Northcott, 1949
+
+For $B\geq0$ and an integer $D\geq1$, the set
+
+$$
+\{\alpha\in\overline{\mathbb Q}\mid[\mathbb Q(\alpha):\mathbb Q]\leq D,
+\ \operatorname{ht}(\alpha)\leq B\}
+$$
+
+is finite.
+
+:::
+
+Let $\mathbf y=(y_0,\ldots,y_m)^{\mathsf T}$ be a fixed vector of G-functions with coefficients in a number field $K$, satisfying $\mathbf y'=A(x)\mathbf y$ for a matrix $A(x)$ over $K(x)$.
+
+::: {.definition}
+
+**Definition:**
+Let $\xi\in\overline{\mathbb Q}$ and let $P\in K(\xi)[Y_0,\ldots,Y_m]$ be a non-zero homogeneous polynomial of degree $\delta$. The relation $P(\mathbf y(\xi))=0$ is *global* if it holds in $K(\xi)_v$ for every place $v$ of $K(\xi)$ satisfying $|\xi|_v<\min\{1,R_v(\mathbf y)\}$, where $R_v(\mathbf y)$ is the minimum of the $v$-adic convergence radii of the $y_i$. The relation is *non-trivial* (also called *exceptional*) if $P$ does not arise by specializing $x=\xi$ in a homogeneous polynomial $Q(x;\mathbf Y)$ of degree $\delta$ in $\mathbf Y$, with coefficients in $\overline{\mathbb Q}[x]$, satisfying $Q(x;\mathbf y(x))=0$.
+
+:::
+
+::: {#thm-bombieri-andre}
+
+## Enrico Bombieri, 1981, and Yves André, 1989
+
+Fix the vector $\mathbf y$ and a positive integer $\delta$. Among the ordinary points of the differential system, the parameters $\xi\in\overline{\mathbb Q}$ for which a non-trivial global relation of degree $\delta$ holds between the values of $\mathbf y$ have bounded height.
+
+:::
+
+We will produce a non-trivial global relation of degree $1$ for each parameter coming from a rational point on $C$. The Bombieri–André principle will then bound its height, and Northcott will give finiteness. 
+
+## Proof of the finiteness proposition
+
+The condition on the denominator of $z$ will let us identify a power-series branch at every place that contributes to a global relation.
+
+::: {.proof}
+
+#### of @prp-rational-points
+
+Write $q(z)=z^3-91$. Set $y_0=1$ and
+$$
+y_1(x)=\bigl(x^3q(1/x)\bigr)^{2/3}=(1-91x^3)^{2/3},
+\qquad y_1(0)=1.
+$$
+Here $x=1/z$, so we are looking near $z=\infty$. The column $Y=(y_0,y_1)^{\mathsf T}$ satisfies the system
+$$
+\Lambda Y:=\frac{dY}{dx}-
+\begin{pmatrix}
+0 & 0\\
+0 & -\dfrac{182x^2}{1-91x^3}
+\end{pmatrix}Y=0.
+$$
+
+To see where $y_1$ comes from, consider the family
+$$
+\mathcal X=\operatorname{Spec}\left(
+\frac{\mathbb Q[x,(1-91x^3)^{-1},\mu]}
+{(\mu^3-(1-91x^3))}\right)
+\longrightarrow
+S=\operatorname{Spec}\bigl(\mathbb Q[x,(1-91x^3)^{-1}]\bigr).
+$$
+The coordinate ring of $\mathcal X$ is free over the base ring with basis $1,\mu,\mu^2$. The morphism is étale, since $3\mu^2$ is invertible. Therefore the relative de Rham cohomology vanishes in positive degrees and in degree $0$ it is given by the coordinate ring. The Gauss–Manin connection acts on this basis by
+$$
+\nabla_{\frac{d}{dx}}
+\begin{pmatrix}1\\\mu\\\mu^2\end{pmatrix}
+=
+\begin{pmatrix}
+0 & 0 & 0\\
+0 & -\dfrac{91x^2}{1-91x^3} & 0\\
+0 & 0 & -\dfrac{182x^2}{1-91x^3}
+\end{pmatrix}
+\begin{pmatrix}1\\\mu\\\mu^2\end{pmatrix}.
+$$
+On the branch with $\mu(0)=1$, integration of $\mu^2$ over the corresponding point $\gamma_x$ gives the period $y_1(x)=\int_{\gamma_x}\mu^2=\mu(x)^2$. Both entries of $Y$ are algebraic power series with positive complex radii of convergence. Eisenstein's theorem gives the required bound on their denominators, so they are G-functions.
+
+Now let $P=(y,z)\in C(\mathbb Q)$ satisfy the denominator condition. We have $z\ne0$, since $-91$ is not a rational cube. Put $\xi=1/z$. The singularities of $\Lambda$ at finite $x$ are the cube roots of $1/91$, so $\xi$ is an ordinary point because it is rational. We claim that
+$$
+\frac{y^2}{z^2}y_0(\xi)-y_1(\xi)=0
+$$ {#eq-global-relation}
+is a global non-trivial relation. It is non-trivial because $1-91x^3$ has simple zeros and $y_1^3=(1-91x^3)^2$. Thus $y_1\notin\overline{\mathbb Q}(x)$, so $1$ and $y_1$ are linearly independent over $\overline{\mathbb Q}(x)$. The relation cannot come from specializing a linear functional relation.
+
+To check globality, let $y_2(x)=(1-91x^3)^{1/3}$ with $y_2(0)=1$, so $y_2^2=y_1$. Consider any place $v$ of $\mathbb Q$ for which $|\xi|_v<\min\{1,R_v(Y)\}$. The formal identity $y_2=y_1^2/(1-91x^3)$ lets us evaluate this branch at $\xi$ using the convergent value of $y_1$ and the nonzero denominator. In the following equations all evaluations are in that completion. Since $y_2(x)^3=x^3q(1/x)$, we get $y_2(\xi)^3=y^3\xi^3$, or
+$$
+\bigl(y_2(\xi)-y\xi\bigr)
+\bigl(y_2(\xi)-\zeta_3 y\xi\bigr)
+\bigl(y_2(\xi)-\zeta_3^2 y\xi\bigr)=0
+$$
+after adjoining a primitive cube root of unity $\zeta_3$ if necessary.
+
+The condition $|\xi|_v<1$ leaves only the real place and primes dividing the denominator of $z$. By hypothesis these primes satisfy $p\not\equiv1\pmod3$. By cyclotomic reciprocity there are no non-trivial cube roots of unity in those $\mathbb Q_p$, and the same holds in $\mathbb R$. Thus $y_2(\xi)=y\xi$, and squaring gives @eq-global-relation at every contributing place.
+
+Applying @thm-bombieri-andre with $\delta=1$ gives a uniform bound for $\operatorname{ht}(\xi)=\operatorname{ht}(z)$. Since $z$ is rational, @thm-northcott gives only finitely many possible $z$, and each $z$ determines at most one rational $y$ with $y^3=z^3-91$.
+
+:::

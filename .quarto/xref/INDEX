@@ -95,5 +95,8 @@
   },
   "backup/privacy.qmd": {
     "privacy.html": "a71deada"
+  },
+  "posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.qmd": {
+    "g-functions-geometry-and-diophantine-applications.html": "95b39c54"
   }
 }

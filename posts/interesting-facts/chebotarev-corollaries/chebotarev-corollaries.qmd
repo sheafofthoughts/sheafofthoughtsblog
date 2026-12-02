@@ -3,7 +3,7 @@ title: "Some interesting consequences of Chebotarev density theorem"
 date: "2025-12-13"
 description: >
   We will prove how some interesting propositions follow from the Chebotarev density theorem.
-categories: [Intermediate, Number Theory]
+categories: [Number Theory]
 bibliography: references.bib
 ---
 

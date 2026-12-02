@@ -2,6 +2,7 @@
   {
     "listing": "/posts.html",
     "items": [
+      "/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html",
       "/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html",
       "/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html",
       "/posts/interesting-facts/why-fermat-had-no-proof/why-fermat-had-no-proof.html",
@@ -24,6 +25,7 @@
   {
     "listing": "/index.html",
     "items": [
+      "/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html",
       "/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html",
       "/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html",
       "/posts/interesting-facts/why-fermat-had-no-proof/why-fermat-had-no-proof.html",

@@ -10,7 +10,153 @@
 <atom:link href="https://sheafofthoughts.org/posts.xml" rel="self" type="application/rss+xml"/>
 <description></description>
 <generator>quarto-1.8.26</generator>
-<lastBuildDate>Wed, 03 Jun 2026 22:00:00 GMT</lastBuildDate>
+<lastBuildDate>Tue, 01 Dec 2026 23:00:00 GMT</lastBuildDate>
+<item>
+  <title>G-functions, geometry, and Diophantine applications</title>
+  <link>https://sheafofthoughts.org/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html</link>
+  <description><![CDATA[ 
+
+
+
+
+
+<section id="introduction" class="level1">
+<h1>Introduction</h1>
+<p>This post grew out of a talk I gave about my master’s thesis, and the question I want to explore here is how periods and G-functions can give a finiteness result for rational points on the curve <img src="https://latex.codecogs.com/png.latex?%0A%20%20%20%20C%5Ccolon%20y%5E3=z%5E3-91%0A"> We’ll use Chapters I and II for the theory of G-functions and Chapter VII for the finiteness argument, following Yves André’s <a href="https://doi.org/10.1007/978-3-663-14108-2"><em>G-Functions and Geometry</em> (Aspects of Mathematics E13, Vieweg, 1989)</a>.</p>
+<div id="prp-rational-points" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 1 (Yves André, 1989)</strong></span> There are only finitely many rational points <img src="https://latex.codecogs.com/png.latex?(y,z)"> on <img src="https://latex.codecogs.com/png.latex?C"> such that no prime <img src="https://latex.codecogs.com/png.latex?p%5Cequiv1%5Cpmod3"> divides the denominator of <img src="https://latex.codecogs.com/png.latex?z">.</p>
+</div>
+<p>Proposition&nbsp;1 is a special case of André’s theorem on superelliptic curves, where he also gives an explicit bound for the height of <img src="https://latex.codecogs.com/png.latex?z">. <a href="https://doi.org/10.1007/978-3-663-14108-2"><em>G-Functions and Geometry</em>, Chapter VII, §6.2, Theorem 1, pp.&nbsp;140–141</a></p>
+<p>Since an integral <img src="https://latex.codecogs.com/png.latex?z"> has denominator <img src="https://latex.codecogs.com/png.latex?1">, Proposition&nbsp;1 recovers the finiteness of integral solutions given by Siegel’s theorem and goes further by allowing rational points for which no prime congruent to <img src="https://latex.codecogs.com/png.latex?1"> modulo <img src="https://latex.codecogs.com/png.latex?3"> divides the denominator of <img src="https://latex.codecogs.com/png.latex?z">.</p>
+<p>What makes the denominator condition interesting here is that <img src="https://latex.codecogs.com/png.latex?C"> itself has infinitely many rational points, since <img src="https://latex.codecogs.com/png.latex?(-3,4)"> has infinite order by the Nagell–Lutz theorem when we take the rational point at infinity as the origin. Furthermore, the smooth projective completion has genus <img src="https://latex.codecogs.com/png.latex?1">, so Faltings’ theorem gives no finiteness statement for this curve.</p>
+<p>We will see how periods give rise to differential equations by looking at the Legendre family, and then use a relation between G-function values to bound the height of the points in Proposition&nbsp;1, which will give finiteness by Northcott’s theorem.</p>
+</section>
+<section id="algebraic-de-rham-cohomology-and-the-gaussmanin-connection" class="level1">
+<h1>Algebraic de Rham cohomology and the Gauss–Manin connection</h1>
+<div class="definition">
+<p><strong>Definition:</strong> Let <img src="https://latex.codecogs.com/png.latex?X"> be a smooth proper variety over a field <img src="https://latex.codecogs.com/png.latex?k"> of characteristic <img src="https://latex.codecogs.com/png.latex?0">. Its <em>algebraic de Rham cohomology</em> is the hypercohomology <img src="https://latex.codecogs.com/png.latex?H%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/k):=H%5Ei%5Cbigl(R%5CGamma(X,%5COmega%5E%5Cbullet_%7BX/k%7D)%5Cbigr)"> of the de Rham complex <img src="https://latex.codecogs.com/png.latex?%5COmega%5E%5Cbullet_%7BX/k%7D">.</p>
+<p>For a smooth proper morphism <img src="https://latex.codecogs.com/png.latex?f:X%5Clongrightarrow%20S">, the <em>relative de Rham cohomology sheaves</em> are <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%7BH%7D%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/S):=H%5Ei%5Cbigl(Rf_*(%5COmega%5E%5Cbullet_%7BX/S%7D)%5Cbigr)">.</p>
+</div>
+<div id="exm-derham-curves" class="theorem example">
+<p><span class="theorem-title"><strong>Example 1</strong></span> For a smooth projective geometrically connected curve <img src="https://latex.codecogs.com/png.latex?X"> of genus <img src="https://latex.codecogs.com/png.latex?g"> over <img src="https://latex.codecogs.com/png.latex?k">, we have isomorphisms of <img src="https://latex.codecogs.com/png.latex?k">-vector spaces</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AH%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/k)%5Ccong%0A%5Cbegin%7Bcases%7D%0A%20%20%20%20k%20&amp;%20i=0,2,%5C%5C%0A%20%20%20%20k%5E%7B2g%7D%20&amp;%20i=1,%5C%5C%0A%20%20%20%200%20&amp;%20%5Ctext%7Botherwise%7D.%0A%5Cend%7Bcases%7D%0A"></p>
+</div>
+<p>This follows from the Hodge–de Rham spectral sequence. In this case our main interest is <img src="https://latex.codecogs.com/png.latex?H%5E1_%7B%5Cmathrm%7BdR%7D%7D">.</p>
+<div id="thm-derham-betti" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 1 (Alexander Grothendieck, 1966)</strong></span> Let <img src="https://latex.codecogs.com/png.latex?k%5Csubset%5Cmathbb%20C"> and let <img src="https://latex.codecogs.com/png.latex?X"> be smooth and proper over <img src="https://latex.codecogs.com/png.latex?k">. There is a canonical isomorphism</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Baligned%7D%0A%20%20%20%20P_X:%5C%20H%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/k)%5Cotimes_k%5Cmathbb%20C%0A%20%20%20%20&amp;%5Cxrightarrow%7B%5Csim%7D%0A%20%20%20%20H%5Ei_%7B%5Cmathrm%7BBetti%7D%7D(X_%7B%5Cmathbb%20C%7D%5E%7B%5Cmathrm%7Ban%7D%7D,%5Cmathbb%20Q)%0A%20%20%20%20%5Cotimes_%7B%5Cmathbb%20Q%7D%5Cmathbb%20C,%5C%5C%5B4pt%5D%0A%20%20%20%20%5B%5Comega%5D%5Cotimes%20c%0A%20%20%20%20&amp;%5Clongmapsto%0A%20%20%20%20%5Cleft(%5B%5Cgamma%5D%5Clongmapsto%20c%5Cint_%5Cgamma%5Comega%5Cright).%0A%5Cend%7Baligned%7D%0A"></p>
+</div>
+<p>Periods arise by writing Theorem&nbsp;1 as a matrix. Choose a de Rham basis <img src="https://latex.codecogs.com/png.latex?(%5B%5Comega_j%5D)"> over <img src="https://latex.codecogs.com/png.latex?k"> and a rational homology basis <img src="https://latex.codecogs.com/png.latex?(%5B%5Cgamma_i%5D)">. In the Betti cohomology basis dual to <img src="https://latex.codecogs.com/png.latex?(%5B%5Cgamma_i%5D)">, the <img src="https://latex.codecogs.com/png.latex?(i,j)"> entry of the comparison matrix is <img src="https://latex.codecogs.com/png.latex?%5Cint_%7B%5Cgamma_i%7D%5Comega_j">. These entries are the periods.</p>
+<div class="definition">
+<p><strong>Definition:</strong> A <em>period</em> of a smooth projective variety <img src="https://latex.codecogs.com/png.latex?X"> over <img src="https://latex.codecogs.com/png.latex?%5Coverline%7B%5Cmathbb%20Q%7D"> is a number <img src="https://latex.codecogs.com/png.latex?%5Cint_%5Cgamma%5Comega">, where <img src="https://latex.codecogs.com/png.latex?%5B%5Comega%5D%5Cin%20H%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/%5Coverline%7B%5Cmathbb%20Q%7D)"> and <img src="https://latex.codecogs.com/png.latex?%5B%5Cgamma%5D%5Cin%20H_i(X%5E%7B%5Cmathrm%7Ban%7D%7D,%5Cmathbb%20Q)">.</p>
+</div>
+<p>To understand how periods vary in families, we introduce connections.</p>
+<div class="definition">
+<p><strong>Definition:</strong> Let <img src="https://latex.codecogs.com/png.latex?f:X%5Clongrightarrow%20S"> be a morphism of schemes and let <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20F"> be an <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20O_X">-module. A <em>connection</em> is a morphism <img src="https://latex.codecogs.com/png.latex?%5Cnabla:%5Cmathcal%20F%5Clongrightarrow%5Cmathcal%20F%5Cotimes%5COmega%5E1_%7BX/S%7D"> of <img src="https://latex.codecogs.com/png.latex?f%5E%7B-1%7D%5Cmathcal%20O_S">-modules satisfying <img src="https://latex.codecogs.com/png.latex?%5Cnabla(am)=a%5Cnabla(m)+m%5C,d(a)"> for local sections <img src="https://latex.codecogs.com/png.latex?a%5Cin%5Cmathcal%20O_X(U)"> and <img src="https://latex.codecogs.com/png.latex?m%5Cin%5Cmathcal%20F(U)">.</p>
+</div>
+<p>When <img src="https://latex.codecogs.com/png.latex?f:X%5Clongrightarrow%20S"> is smooth and proper and <img src="https://latex.codecogs.com/png.latex?S"> is smooth over <img src="https://latex.codecogs.com/png.latex?k">, the relative de Rham cohomology sheaves carry the <em>Gauss–Manin connection</em></p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cnabla_%7B%5Cmathrm%7BGM%7D%7D:%5Cmathcal%20H%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/S)%0A%5Clongrightarrow%5Cmathcal%20H%5Ei_%7B%5Cmathrm%7BdR%7D%7D(X/S)%5Cotimes%5COmega%5E1_%7BS/k%7D.%0A"></p>
+<p>The Gauss–Manin connection tells us how cohomology classes and their periods change as we move from one fiber to another. As long as we move within the same fiber, the parameter on <img src="https://latex.codecogs.com/png.latex?S"> stays fixed, so there is no variation for this connection to measure.</p>
+</section>
+<section id="geometric-differential-equations-and-g-functions" class="level1">
+<h1>Geometric differential equations and G-functions</h1>
+<p>Let <img src="https://latex.codecogs.com/png.latex?f:%5Cmathcal%20X%5Clongrightarrow%20S"> be a smooth proper morphism of relative dimension <img src="https://latex.codecogs.com/png.latex?1">, with geometrically connected fibers of genus <img src="https://latex.codecogs.com/png.latex?g">, and let <img src="https://latex.codecogs.com/png.latex?S%5Csubset%5Cmathbb%20A%5E1_%7B%5Coverline%7B%5Cmathbb%20Q%7D%7D"> be open with coordinate <img src="https://latex.codecogs.com/png.latex?%5Clambda">. We are studying a family of curves <img src="https://latex.codecogs.com/png.latex?X_%5Clambda=f%5E%7B-1%7D(%5Clambda)">. Write <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20H=%5Cmathcal%20H%5E1_%7B%5Cmathrm%7BdR%7D%7D(%5Cmathcal%20X/S)">. Evaluating <img src="https://latex.codecogs.com/png.latex?%5Cnabla_%7B%5Cmathrm%7BGM%7D%7D%5Comega"> on the vector field <img src="https://latex.codecogs.com/png.latex?%5Cpartial/%5Cpartial%5Clambda"> gives the derivative <img src="https://latex.codecogs.com/png.latex?D_%5Clambda%5Comega=%5Cnabla_%7B%5Cmathrm%7BGM%7D,%5Cpartial/%5Cpartial%5Clambda%7D%5Comega"> of a section <img src="https://latex.codecogs.com/png.latex?%5Comega"> of <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20H"> in the direction in which the parameter changes.</p>
+<p>Over the function field <img src="https://latex.codecogs.com/png.latex?K=%5Coverline%7B%5Cmathbb%20Q%7D(%5Clambda)">, <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20H"> has rank <img src="https://latex.codecogs.com/png.latex?2g"> by Example&nbsp;1. The <img src="https://latex.codecogs.com/png.latex?2g+1"> classes <img src="https://latex.codecogs.com/png.latex?%5Comega,D_%5Clambda%5Comega,%5Cldots,D_%5Clambda%5E%7B2g%7D%5Comega"> are therefore linearly dependent over <img src="https://latex.codecogs.com/png.latex?K">. Clearing denominators, we get</p>
+<p><span id="eq-relation"><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bi=0%7D%5E%7B2g%7Dy_i%20D_%5Clambda%5Ei%5Comega=0,%0A%5Cqquad%20y_i%5Cin%5Coverline%7B%5Cmathbb%20Q%7D%5B%5Clambda%5D%5Cquad%5Ctext%7B(not%20all%20zero)%7D.%0A%5Ctag%7B1%7D"></span></p>
+<p>Choose a locally constant family of homology classes <img src="https://latex.codecogs.com/png.latex?%5Cgamma_%5Clambda">. The corresponding period is the function</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AF(%5Clambda)=%5Cint_%7B%5Cgamma_%5Clambda%7D%5Comega_%5Clambda.%0A"></p>
+<p>Locally on <img src="https://latex.codecogs.com/png.latex?S%5E%7B%5Cmathrm%7Ban%7D%7D">,</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7Bd%7D%7Bd%5Clambda%7D%5Cint_%7B%5Cgamma_%5Clambda%7D%5Comega_%5Clambda%0A=%5Cint_%7B%5Cgamma_%5Clambda%7D%0A%5Cleft(D_%5Clambda%5Comega%5Cright)_%5Clambda.%0A"></p>
+<p>Thus Equation&nbsp;1 gives the differential equation</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Csum_%7Bi=0%7D%5E%7B2g%7Dy_i%5Cfrac%7Bd%5EiF%7D%7Bd%5Clambda%5Ei%7D=0.%0A"></p>
+<p>This is what we wanted to obtain. The equation describes how the periods change as we vary <img src="https://latex.codecogs.com/png.latex?%5Clambda"> and pass from one fiber to the next.</p>
+<div class="definition">
+<p><strong>Definition:</strong> An operator of least possible order obtained in this way from a de Rham class is called a <em>Picard–Fuchs operator</em>. The same construction applies to relative de Rham cohomology in other degrees for smooth proper families.</p>
+</div>
+<div class="definition">
+<p><strong>Definition:</strong> A non-zero differential operator <img src="https://latex.codecogs.com/png.latex?L"> over <img src="https://latex.codecogs.com/png.latex?k(z)">, where <img src="https://latex.codecogs.com/png.latex?k"> is a number field, is of <em>geometric origin</em> if it is a product of factors of Picard–Fuchs operators in <img src="https://latex.codecogs.com/png.latex?k(z)%5B%5Cfrac%7Bd%7D%7Bdz%7D%5D">.</p>
+</div>
+<div id="thm-andre-geometric-origin" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 2 (Yves André, 1989)</strong></span> If <img src="https://latex.codecogs.com/png.latex?L"> is a differential operator of geometric origin and <img src="https://latex.codecogs.com/png.latex?y%5Cin%5Coverline%7B%5Cmathbb%20Q%7D%5B%5B%5Clambda%5D%5D"> satisfies <img src="https://latex.codecogs.com/png.latex?Ly=0">, then <img src="https://latex.codecogs.com/png.latex?y"> is a G-function.</p>
+</div>
+<p>This is Theorem B of André’s book. The point is that a differential equation coming from geometry imposes arithmetic bounds on the coefficients of its algebraic power-series solutions. Those bounds are exactly what enters in the next definition.</p>
+<div class="definition">
+<p><strong>Definition:</strong> A power series <img src="https://latex.codecogs.com/png.latex?G(x)=%5Csum_%7Bm%5Cgeq0%7Da_mx%5Em%5Cin%5Coverline%7B%5Cmathbb%20Q%7D%5B%5Bx%5D%5D"> with coefficients in a number field is a <em>G-function</em> if a non-zero operator in <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20Q%5Bx,%5Cfrac%7Bd%7D%7Bdx%7D%5D"> annihilates it and there is a constant <img src="https://latex.codecogs.com/png.latex?C%5Cgeq1"> such that, for every <img src="https://latex.codecogs.com/png.latex?m%5Cgeq0">,</p>
+<ol type="1">
+<li><img src="https://latex.codecogs.com/png.latex?%7C%5Csigma(a_m)%7C%5Cleq%20C%5E%7Bm+1%7D"> for every <img src="https://latex.codecogs.com/png.latex?%5Csigma%5Cin%5Coperatorname%7BGal%7D(%5Coverline%7B%5Cmathbb%20Q%7D/%5Cmathbb%20Q)">.</li>
+<li>The least positive integer <img src="https://latex.codecogs.com/png.latex?d_m"> for which <img src="https://latex.codecogs.com/png.latex?d_ma_0,%5Cldots,d_ma_m"> are algebraic integers satisfies <img src="https://latex.codecogs.com/png.latex?d_m%5Cleq%20C%5E%7Bm+1%7D">.</li>
+</ol>
+</div>
+<p>The two bounds express at most exponential growth of conjugates and common denominators. It is natural to ask for the converse to Theorem&nbsp;2. Does every G-function come from geometry? This remains open in general.</p>
+<div id="cnj-bombieri-dwork" class="theorem conjecture">
+<p><span class="theorem-title"><strong>Conjecture 1 (Bombieri–Dwork conjecture)</strong></span> The minimal annihilating operator of a non-zero G-function is of geometric origin.</p>
+</div>
+</section>
+<section id="the-legendre-family" class="level1">
+<h1>The Legendre family</h1>
+<p>The main example is</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0AE_%5Clambda:%5Cquad%20y%5E2=P(x):=x(x-1)(x-%5Clambda).%0A"></p>
+<p>It is realized as a smooth projective family <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20X%5Clongrightarrow%20S">, where</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Cbegin%7Bgathered%7D%0A%20%20%20%20R=%5Coverline%7B%5Cmathbb%20Q%7D%5B%5Clambda,%5Clambda%5E%7B-1%7D,(%5Clambda-1)%5E%7B-1%7D%5D,%0A%20%20%20%20%5Cqquad%20S=%5Coperatorname%7BSpec%7D(R),%5C%5C%5B4pt%5D%0A%20%20%20%20%5Cmathcal%20X=%5Coperatorname%7BProj%7D%5Cleft(%0A%20%20%20%20%5Cfrac%7BR%5Bx,y,z%5D%7D%7B(y%5E2z-x(x-z)(x-%5Clambda%20z))%7D%5Cright).%0A%5Cend%7Bgathered%7D%0A"></p>
+<p>For <img src="https://latex.codecogs.com/png.latex?0%3C%5Clambda%3C1">, consider the cycle <img src="https://latex.codecogs.com/png.latex?%5Cgamma_%5Clambda"> that goes from <img src="https://latex.codecogs.com/png.latex?0"> to <img src="https://latex.codecogs.com/png.latex?%5Clambda"> on the sheet where <img src="https://latex.codecogs.com/png.latex?y=%5Csqrt%7BP(x)%7D%3E0"> and returns on the other sheet. As <img src="https://latex.codecogs.com/png.latex?%5Clambda"> moves, the branch point at <img src="https://latex.codecogs.com/png.latex?x=%5Clambda"> moves with it, and we follow the same homology class through the family.</p>
+<p>We focus on <img src="https://latex.codecogs.com/png.latex?%5Comega=dx/y">. The periods of <img src="https://latex.codecogs.com/png.latex?x%5Comega"> can be recovered from those of <img src="https://latex.codecogs.com/png.latex?%5Comega"> and their first derivatives. Indeed, as de Rham classes, <img src="https://latex.codecogs.com/png.latex?%0A%5Bx%5Comega%5D=%5Clambda%5B%5Comega%5D+2%5Clambda(%5Clambda-1)D_%5Clambda%5B%5Comega%5D.%0A"> One can check the identity by differentiating <img src="https://latex.codecogs.com/png.latex?y/(x-%5Clambda)"> in the fiber to account for the exact differential. Thus <img src="https://latex.codecogs.com/png.latex?x%5Comega"> supplies no additional period function once we know the variation of the periods of <img src="https://latex.codecogs.com/png.latex?%5Comega">. These periods satisfy the Picard–Fuchs equation <img src="https://latex.codecogs.com/png.latex?%0A%5Clambda(1-%5Clambda)%5Cfrac%7Bd%5E2F%7D%7Bd%5Clambda%5E2%7D%0A+(1-2%5Clambda)%5Cfrac%7BdF%7D%7Bd%5Clambda%7D-%5Cfrac14F=0.%0A"></p>
+<p>To compute the solution holomorphic at <img src="https://latex.codecogs.com/png.latex?%5Clambda=0"> with <img src="https://latex.codecogs.com/png.latex?F(0)=1">, integrate the class <img src="https://latex.codecogs.com/png.latex?%5B%5Comega%5D"> over <img src="https://latex.codecogs.com/png.latex?%5Cgamma_%5Clambda">. Both sheets contribute equally. Substituting <img src="https://latex.codecogs.com/png.latex?x=%5Clambda%20t"> gives <img src="https://latex.codecogs.com/png.latex?%0AF(%5Clambda)=%5Cfrac%7B1%7D%7B2%5Cpi%7D%5Cint_%7B%5Cgamma_%5Clambda%7D%5Comega%0A=%5Cfrac%7B1%7D%7B%5Cpi%7D%5Cint_0%5E1%5Cfrac%7Bdt%7D%7B%5Csqrt%7Bt(1-t)%7D%5Csqrt%7B1-%5Clambda%20t%7D%7D.%0A"> Expanding <img src="https://latex.codecogs.com/png.latex?(1-%5Clambda%20t)%5E%7B-1/2%7D"> by the binomial theorem and integrating term by term gives a factor <img src="https://latex.codecogs.com/png.latex?%5Cbinom%7B2m%7D%7Bm%7D/4%5Em"> from the expansion and a second identical factor from the normalized beta integral <img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac1%5Cpi%5Cint_0%5E1%20t%5E%7Bm-%5Cfrac12%7D(1-t)%5E%7B-%5Cfrac12%7D%5C,dt%0A=%5Cfrac%7B%5Cbinom%7B2m%7D%7Bm%7D%7D%7B4%5Em%7D.%0A"> Consequently, <img src="https://latex.codecogs.com/png.latex?%0AF(%5Clambda)=%5Csum_%7Bm%5Cgeq0%7D%5Cbinom%7B2m%7D%7Bm%7D%5E%7B%5C!2%7D%5Cfrac%7B%5Clambda%5Em%7D%7B16%5Em%7D%0A=%7B%7D_2F_1%5C!%5Cleft(%5Ctfrac12,%5Ctfrac12;1;%5Clambda%5Cright).%0A"></p>
+<p>For generalized hypergeometric functions with rational parameters, we know that the Bombieri–Dwork conjecture holds.</p>
+<div id="thm-hypergeometric-origin" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 3 (Yves André, 1989)</strong></span> If all the parameters <img src="https://latex.codecogs.com/png.latex?a_i,b_j"> are rational and no <img src="https://latex.codecogs.com/png.latex?b_j"> is a non-positive integer, the generalized hypergeometric series <img src="https://latex.codecogs.com/png.latex?%5C!%7B%7D_%7Br%7DF_%7Br-1%7D(%5Cmathbf%20a;%5Cmathbf%20b;z)"> is a G-function annihilated by a Picard–Fuchs operator.</p>
+</div>
+<p>For <img src="https://latex.codecogs.com/png.latex?%5Clambda%5Cin%5Cmathbb%20Q%5Csetminus%5C%7B0,1%5C%7D"> and an odd prime <img src="https://latex.codecogs.com/png.latex?p"> of good reduction, recall</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa_p(E_%5Clambda)=1+p-%5C#%5Coverline%20E_%5Clambda(%5Cmathbb%20F_p).%0A"></p>
+<p>The number <img src="https://latex.codecogs.com/png.latex?a_p(E_%5Clambda)"> is the trace of geometric Frobenius on the first <img src="https://latex.codecogs.com/png.latex?%5Cell">-adic cohomology of the reduction. By the Lefschetz trace formula, for any prime <img src="https://latex.codecogs.com/png.latex?%5Cell%5Cne%20p">, <img src="https://latex.codecogs.com/png.latex?%0Aa_p(E_%5Clambda)=%5Coperatorname%7BTr%7D%5Cleft(%5Coperatorname%7BFrob%7D_p%5E%7B%5Cmathrm%7Bgeom%7D%7D%5Cmid%0AH%5E1_%7B%5Cmathrm%7B%5Cacute%7Be%7Dt%7D%7D(%5Coverline%20E_%5Clambda%5Ctimes_%7B%5Cmathbb%20F_p%7D%0A%5Coverline%7B%5Cmathbb%20F%7D_p,%5Cmathbb%20Q_%5Cell)%5Cright).%0A"></p>
+<div id="prp-deuring-igusa" class="theorem proposition">
+<p><span class="theorem-title"><strong>Proposition 2 (Max Deuring, 1941, and Jun-ichi Igusa, 1958)</strong></span> For <img src="https://latex.codecogs.com/png.latex?%5Clambda%5Cin%5Cmathbb%20Q%5Csetminus%5C%7B0,1%5C%7D"> and an odd prime <img src="https://latex.codecogs.com/png.latex?p"> of good reduction, one has</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0Aa_p(E_%5Clambda)%5Cequiv(-1)%5E%7B%5Cfrac%7Bp-1%7D%7B2%7D%7D%0A%5Csum_%7Bm=0%7D%5E%7B%5Cfrac%7Bp-1%7D%7B2%7D%7D%5Cbinom%7B2m%7D%7Bm%7D%5E%7B%5C!2%7D%0A%5Cfrac%7B%5Clambda%5Em%7D%7B16%5Em%7D%5Cpmod%20p.%0A"></p>
+</div>
+<p>What is striking about this congruence is that a period coming from the de Rham cohomology of the family gives, after truncation, the Frobenius trace modulo <img src="https://latex.codecogs.com/png.latex?p"> on the <img src="https://latex.codecogs.com/png.latex?%5Cell">-adic cohomology of the reduction (see <a href="https://people.mpim-bonn.mpg.de/zagier/files/doi/10.4171/176-1/33/HirzebruchLectureECM2016.pdf#page=35">Zagier, §6, Example 2, p.&nbsp;751</a> for more details).</p>
+</section>
+<section id="the-diophantine-application" class="level1">
+<h1>The Diophantine application</h1>
+<p>We now want to bound the height of the parameters that come from rational points on <img src="https://latex.codecogs.com/png.latex?C">. Once we have a uniform bound, Northcott’s theorem will give finitely many parameters, since all of them have degree <img src="https://latex.codecogs.com/png.latex?1"> over <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20Q">.</p>
+<div class="definition">
+<p><strong>Definition:</strong> For a number field <img src="https://latex.codecogs.com/png.latex?K"> and <img src="https://latex.codecogs.com/png.latex?%5Czeta%5Cin%20K">, define the <em>absolute logarithmic height</em> by</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5Coperatorname%7Bht%7D(%5Czeta)=%5Cfrac%7B1%7D%7B%5BK:%5Cmathbb%20Q%5D%7D%0A%5Csum_%7Bv%5Cin%5CSigma(K)%7D%5BK_v:%5Cmathbb%20Q_w%5D%5Clog%5Cmax%5C%7B1,%7C%5Czeta%7C_v%5C%7D,%0A"></p>
+<p>where <img src="https://latex.codecogs.com/png.latex?%5CSigma(K)"> is the set of places of <img src="https://latex.codecogs.com/png.latex?K">, <img src="https://latex.codecogs.com/png.latex?w"> is the place of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20Q"> below <img src="https://latex.codecogs.com/png.latex?v">, and <img src="https://latex.codecogs.com/png.latex?%7C%5Ccdot%7C_v"> extends the usual absolute value at <img src="https://latex.codecogs.com/png.latex?w">. The weights make the height independent of the choice of <img src="https://latex.codecogs.com/png.latex?K"> containing <img src="https://latex.codecogs.com/png.latex?%5Czeta">.</p>
+</div>
+<div id="thm-northcott" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 4 (Douglas Northcott, 1949)</strong></span> For <img src="https://latex.codecogs.com/png.latex?B%5Cgeq0"> and an integer <img src="https://latex.codecogs.com/png.latex?D%5Cgeq1">, the set</p>
+<p><img src="https://latex.codecogs.com/png.latex?%0A%5C%7B%5Calpha%5Cin%5Coverline%7B%5Cmathbb%20Q%7D%5Cmid%5B%5Cmathbb%20Q(%5Calpha):%5Cmathbb%20Q%5D%5Cleq%20D,%0A%5C%20%5Coperatorname%7Bht%7D(%5Calpha)%5Cleq%20B%5C%7D%0A"></p>
+<p>is finite.</p>
+</div>
+<p>Let <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20y=(y_0,%5Cldots,y_m)%5E%7B%5Cmathsf%20T%7D"> be a fixed vector of G-functions with coefficients in a number field <img src="https://latex.codecogs.com/png.latex?K">, satisfying <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20y'=A(x)%5Cmathbf%20y"> for a matrix <img src="https://latex.codecogs.com/png.latex?A(x)"> over <img src="https://latex.codecogs.com/png.latex?K(x)">.</p>
+<div class="definition">
+<p><strong>Definition:</strong> Let <img src="https://latex.codecogs.com/png.latex?%5Cxi%5Cin%5Coverline%7B%5Cmathbb%20Q%7D"> and let <img src="https://latex.codecogs.com/png.latex?P%5Cin%20K(%5Cxi)%5BY_0,%5Cldots,Y_m%5D"> be a non-zero homogeneous polynomial of degree <img src="https://latex.codecogs.com/png.latex?%5Cdelta">. The relation <img src="https://latex.codecogs.com/png.latex?P(%5Cmathbf%20y(%5Cxi))=0"> is <em>global</em> if it holds in <img src="https://latex.codecogs.com/png.latex?K(%5Cxi)_v"> for every place <img src="https://latex.codecogs.com/png.latex?v"> of <img src="https://latex.codecogs.com/png.latex?K(%5Cxi)"> satisfying <img src="https://latex.codecogs.com/png.latex?%7C%5Cxi%7C_v%3C%5Cmin%5C%7B1,R_v(%5Cmathbf%20y)%5C%7D">, where <img src="https://latex.codecogs.com/png.latex?R_v(%5Cmathbf%20y)"> is the minimum of the <img src="https://latex.codecogs.com/png.latex?v">-adic convergence radii of the <img src="https://latex.codecogs.com/png.latex?y_i">. The relation is <em>non-trivial</em> (also called <em>exceptional</em>) if <img src="https://latex.codecogs.com/png.latex?P"> does not arise by specializing <img src="https://latex.codecogs.com/png.latex?x=%5Cxi"> in a homogeneous polynomial <img src="https://latex.codecogs.com/png.latex?Q(x;%5Cmathbf%20Y)"> of degree <img src="https://latex.codecogs.com/png.latex?%5Cdelta"> in <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20Y">, with coefficients in <img src="https://latex.codecogs.com/png.latex?%5Coverline%7B%5Cmathbb%20Q%7D%5Bx%5D">, satisfying <img src="https://latex.codecogs.com/png.latex?Q(x;%5Cmathbf%20y(x))=0">.</p>
+</div>
+<div id="thm-bombieri-andre" class="theorem">
+<p><span class="theorem-title"><strong>Theorem 5 (Enrico Bombieri, 1981, and Yves André, 1989)</strong></span> Fix the vector <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20y"> and a positive integer <img src="https://latex.codecogs.com/png.latex?%5Cdelta">. Among the ordinary points of the differential system, the parameters <img src="https://latex.codecogs.com/png.latex?%5Cxi%5Cin%5Coverline%7B%5Cmathbb%20Q%7D"> for which a non-trivial global relation of degree <img src="https://latex.codecogs.com/png.latex?%5Cdelta"> holds between the values of <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%20y"> have bounded height.</p>
+</div>
+<p>We will produce a non-trivial global relation of degree <img src="https://latex.codecogs.com/png.latex?1"> for each parameter coming from a rational point on <img src="https://latex.codecogs.com/png.latex?C">. The Bombieri–André principle will then bound its height, and Northcott will give finiteness.</p>
+<section id="proof-of-the-finiteness-proposition" class="level2">
+<h2 class="anchored" data-anchor-id="proof-of-the-finiteness-proposition">Proof of the finiteness proposition</h2>
+<p>The condition on the denominator of <img src="https://latex.codecogs.com/png.latex?z"> will let us identify a power-series branch at every place that contributes to a global relation.</p>
+<div class="proof">
+<p><span class="proof-title"><em>Proof</em> (of Proposition&nbsp;1). </span>Write <img src="https://latex.codecogs.com/png.latex?q(z)=z%5E3-91">. Set <img src="https://latex.codecogs.com/png.latex?y_0=1"> and <img src="https://latex.codecogs.com/png.latex?%0Ay_1(x)=%5Cbigl(x%5E3q(1/x)%5Cbigr)%5E%7B2/3%7D=(1-91x%5E3)%5E%7B2/3%7D,%0A%5Cqquad%20y_1(0)=1.%0A"> Here <img src="https://latex.codecogs.com/png.latex?x=1/z">, so we are looking near <img src="https://latex.codecogs.com/png.latex?z=%5Cinfty">. The column <img src="https://latex.codecogs.com/png.latex?Y=(y_0,y_1)%5E%7B%5Cmathsf%20T%7D"> satisfies the system <img src="https://latex.codecogs.com/png.latex?%0A%5CLambda%20Y:=%5Cfrac%7BdY%7D%7Bdx%7D-%0A%5Cbegin%7Bpmatrix%7D%0A0%20&amp;%200%5C%5C%0A0%20&amp;%20-%5Cdfrac%7B182x%5E2%7D%7B1-91x%5E3%7D%0A%5Cend%7Bpmatrix%7DY=0.%0A"></p>
+<p>To see where <img src="https://latex.codecogs.com/png.latex?y_1"> comes from, consider the family <img src="https://latex.codecogs.com/png.latex?%0A%5Cmathcal%20X=%5Coperatorname%7BSpec%7D%5Cleft(%0A%5Cfrac%7B%5Cmathbb%20Q%5Bx,(1-91x%5E3)%5E%7B-1%7D,%5Cmu%5D%7D%0A%7B(%5Cmu%5E3-(1-91x%5E3))%7D%5Cright)%0A%5Clongrightarrow%0AS=%5Coperatorname%7BSpec%7D%5Cbigl(%5Cmathbb%20Q%5Bx,(1-91x%5E3)%5E%7B-1%7D%5D%5Cbigr).%0A"> The coordinate ring of <img src="https://latex.codecogs.com/png.latex?%5Cmathcal%20X"> is free over the base ring with basis <img src="https://latex.codecogs.com/png.latex?1,%5Cmu,%5Cmu%5E2">. The morphism is étale, since <img src="https://latex.codecogs.com/png.latex?3%5Cmu%5E2"> is invertible. Therefore the relative de Rham cohomology vanishes in positive degrees and in degree <img src="https://latex.codecogs.com/png.latex?0"> it is given by the coordinate ring. The Gauss–Manin connection acts on this basis by <img src="https://latex.codecogs.com/png.latex?%0A%5Cnabla_%7B%5Cfrac%7Bd%7D%7Bdx%7D%7D%0A%5Cbegin%7Bpmatrix%7D1%5C%5C%5Cmu%5C%5C%5Cmu%5E2%5Cend%7Bpmatrix%7D%0A=%0A%5Cbegin%7Bpmatrix%7D%0A0%20&amp;%200%20&amp;%200%5C%5C%0A0%20&amp;%20-%5Cdfrac%7B91x%5E2%7D%7B1-91x%5E3%7D%20&amp;%200%5C%5C%0A0%20&amp;%200%20&amp;%20-%5Cdfrac%7B182x%5E2%7D%7B1-91x%5E3%7D%0A%5Cend%7Bpmatrix%7D%0A%5Cbegin%7Bpmatrix%7D1%5C%5C%5Cmu%5C%5C%5Cmu%5E2%5Cend%7Bpmatrix%7D.%0A"> On the branch with <img src="https://latex.codecogs.com/png.latex?%5Cmu(0)=1">, integration of <img src="https://latex.codecogs.com/png.latex?%5Cmu%5E2"> over the corresponding point <img src="https://latex.codecogs.com/png.latex?%5Cgamma_x"> gives the period <img src="https://latex.codecogs.com/png.latex?y_1(x)=%5Cint_%7B%5Cgamma_x%7D%5Cmu%5E2=%5Cmu(x)%5E2">. Both entries of <img src="https://latex.codecogs.com/png.latex?Y"> are algebraic power series with positive complex radii of convergence. Eisenstein’s theorem gives the required bound on their denominators, so they are G-functions.</p>
+<p>Now let <img src="https://latex.codecogs.com/png.latex?P=(y,z)%5Cin%20C(%5Cmathbb%20Q)"> satisfy the denominator condition. We have <img src="https://latex.codecogs.com/png.latex?z%5Cne0">, since <img src="https://latex.codecogs.com/png.latex?-91"> is not a rational cube. Put <img src="https://latex.codecogs.com/png.latex?%5Cxi=1/z">. The singularities of <img src="https://latex.codecogs.com/png.latex?%5CLambda"> at finite <img src="https://latex.codecogs.com/png.latex?x"> are the cube roots of <img src="https://latex.codecogs.com/png.latex?1/91">, so <img src="https://latex.codecogs.com/png.latex?%5Cxi"> is an ordinary point because it is rational. We claim that <span id="eq-global-relation"><img src="https://latex.codecogs.com/png.latex?%0A%5Cfrac%7By%5E2%7D%7Bz%5E2%7Dy_0(%5Cxi)-y_1(%5Cxi)=0%0A%5Ctag%7B2%7D"></span> is a global non-trivial relation. It is non-trivial because <img src="https://latex.codecogs.com/png.latex?1-91x%5E3"> has simple zeros and <img src="https://latex.codecogs.com/png.latex?y_1%5E3=(1-91x%5E3)%5E2">. Thus <img src="https://latex.codecogs.com/png.latex?y_1%5Cnotin%5Coverline%7B%5Cmathbb%20Q%7D(x)">, so <img src="https://latex.codecogs.com/png.latex?1"> and <img src="https://latex.codecogs.com/png.latex?y_1"> are linearly independent over <img src="https://latex.codecogs.com/png.latex?%5Coverline%7B%5Cmathbb%20Q%7D(x)">. The relation cannot come from specializing a linear functional relation.</p>
+<p>To check globality, let <img src="https://latex.codecogs.com/png.latex?y_2(x)=(1-91x%5E3)%5E%7B1/3%7D"> with <img src="https://latex.codecogs.com/png.latex?y_2(0)=1">, so <img src="https://latex.codecogs.com/png.latex?y_2%5E2=y_1">. Consider any place <img src="https://latex.codecogs.com/png.latex?v"> of <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20Q"> for which <img src="https://latex.codecogs.com/png.latex?%7C%5Cxi%7C_v%3C%5Cmin%5C%7B1,R_v(Y)%5C%7D">. The formal identity <img src="https://latex.codecogs.com/png.latex?y_2=y_1%5E2/(1-91x%5E3)"> lets us evaluate this branch at <img src="https://latex.codecogs.com/png.latex?%5Cxi"> using the convergent value of <img src="https://latex.codecogs.com/png.latex?y_1"> and the nonzero denominator. In the following equations all evaluations are in that completion. Since <img src="https://latex.codecogs.com/png.latex?y_2(x)%5E3=x%5E3q(1/x)">, we get <img src="https://latex.codecogs.com/png.latex?y_2(%5Cxi)%5E3=y%5E3%5Cxi%5E3">, or <img src="https://latex.codecogs.com/png.latex?%0A%5Cbigl(y_2(%5Cxi)-y%5Cxi%5Cbigr)%0A%5Cbigl(y_2(%5Cxi)-%5Czeta_3%20y%5Cxi%5Cbigr)%0A%5Cbigl(y_2(%5Cxi)-%5Czeta_3%5E2%20y%5Cxi%5Cbigr)=0%0A"> after adjoining a primitive cube root of unity <img src="https://latex.codecogs.com/png.latex?%5Czeta_3"> if necessary.</p>
+<p>The condition <img src="https://latex.codecogs.com/png.latex?%7C%5Cxi%7C_v%3C1"> leaves only the real place and primes dividing the denominator of <img src="https://latex.codecogs.com/png.latex?z">. By hypothesis these primes satisfy <img src="https://latex.codecogs.com/png.latex?p%5Cnot%5Cequiv1%5Cpmod3">. By cyclotomic reciprocity there are no non-trivial cube roots of unity in those <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20Q_p">, and the same holds in <img src="https://latex.codecogs.com/png.latex?%5Cmathbb%20R">. Thus <img src="https://latex.codecogs.com/png.latex?y_2(%5Cxi)=y%5Cxi">, and squaring gives Equation&nbsp;2 at every contributing place.</p>
+<p>Applying Theorem&nbsp;5 with <img src="https://latex.codecogs.com/png.latex?%5Cdelta=1"> gives a uniform bound for <img src="https://latex.codecogs.com/png.latex?%5Coperatorname%7Bht%7D(%5Cxi)=%5Coperatorname%7Bht%7D(z)">. Since <img src="https://latex.codecogs.com/png.latex?z"> is rational, Theorem&nbsp;4 gives only finitely many possible <img src="https://latex.codecogs.com/png.latex?z">, and each <img src="https://latex.codecogs.com/png.latex?z"> determines at most one rational <img src="https://latex.codecogs.com/png.latex?y"> with <img src="https://latex.codecogs.com/png.latex?y%5E3=z%5E3-91">.</p>
+</div>
+
+
+
+</section>
+</section>
+
+ ]]></description>
+  <category>Arithmetic Geometry</category>
+  <guid>https://sheafofthoughts.org/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html</guid>
+  <pubDate>Tue, 01 Dec 2026 23:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Étale cohomology of curves</title>
   <link>https://sheafofthoughts.org/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html</link>
@@ -149,7 +295,6 @@ $$
 </section>
 
  ]]></description>
-  <category>Advanced</category>
   <category>Algebraic Geometry</category>
   <guid>https://sheafofthoughts.org/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html</guid>
   <pubDate>Wed, 03 Jun 2026 22:00:00 GMT</pubDate>
@@ -469,7 +614,7 @@ Complete proof (guided by the hints)
 </section>
 
  ]]></description>
-  <category>Beginner</category>
+  <category>Introductory</category>
   <category>Number Theory</category>
   <guid>https://sheafofthoughts.org/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html</guid>
   <pubDate>Wed, 24 Dec 2025 23:00:00 GMT</pubDate>
@@ -594,7 +739,6 @@ Complete proof (guided by the hints)
 Dickinson, L. J. 1938. <em>History of the Theory of Numbers</em>. New York: Chelsea Publishing Company.
 </div>
 </div></section></div> ]]></description>
-  <category>Intermediate</category>
   <category>Number Theory</category>
   <category>Algebraic Geometry</category>
   <guid>https://sheafofthoughts.org/posts/interesting-facts/why-fermat-had-no-proof/why-fermat-had-no-proof.html</guid>
@@ -757,7 +901,7 @@ Dickinson, L. J. 1938. <em>History of the Theory of Numbers</em>. New York: Chel
 </section>
 
  ]]></description>
-  <category>Beginner</category>
+  <category>Introductory</category>
   <guid>https://sheafofthoughts.org/posts/fermat-christmas-theorem/integer-congruences/integer-congruences.html</guid>
   <pubDate>Sat, 13 Dec 2025 23:00:00 GMT</pubDate>
 </item>
@@ -887,7 +1031,6 @@ Dickinson, L. J. 1938. <em>History of the Theory of Numbers</em>. New York: Chel
 Neukirch, Jürgen. 1999. <em>Algebraic Number Theory</em>. 1st ed. Vol. 322. Grundlehren Der Mathematischen Wissenschaften. Berlin, Heidelberg: Springer-Verlag. <a href="https://doi.org/10.1007/978-3-662-03983-0">https://doi.org/10.1007/978-3-662-03983-0</a>.
 </div>
 </div></section></div> ]]></description>
-  <category>Intermediate</category>
   <category>Number Theory</category>
   <guid>https://sheafofthoughts.org/posts/interesting-facts/chebotarev-corollaries/chebotarev-corollaries.html</guid>
   <pubDate>Fri, 12 Dec 2025 23:00:00 GMT</pubDate>
@@ -1034,7 +1177,7 @@ Neukirch, Jürgen. 1999. <em>Algebraic Number Theory</em>. 1st ed. Vol. 322. Gru
 </section>
 
  ]]></description>
-  <category>Beginner</category>
+  <category>Introductory</category>
   <guid>https://sheafofthoughts.org/posts/fermat-christmas-theorem/howmanyprimes/how-many-primes.html</guid>
   <pubDate>Sun, 07 Dec 2025 23:00:00 GMT</pubDate>
 </item>
@@ -1183,7 +1326,6 @@ Neukirch, Jürgen. 1999. <em>Algebraic Number Theory</em>. 1st ed. Vol. 322. Gru
 </section>
 
  ]]></description>
-  <category>Intermediate</category>
   <category>Algebraic Geometry</category>
   <guid>https://sheafofthoughts.org/posts/interesting-facts/ax-grothendieck/ax-grothendieck.html</guid>
   <pubDate>Sat, 06 Dec 2025 23:00:00 GMT</pubDate>
@@ -1285,7 +1427,7 @@ Neukirch, Jürgen. 1999. <em>Algebraic Number Theory</em>. 1st ed. Vol. 322. Gru
 Dickinson, L. J. 1938. <em>History of the Theory of Numbers</em>. New York: Chelsea Publishing Company.
 </div>
 </div></section></div> ]]></description>
-  <category>Beginner</category>
+  <category>Introductory</category>
   <guid>https://sheafofthoughts.org/posts/fermat-christmas-theorem/introduction/introduction.html</guid>
   <pubDate>Fri, 28 Nov 2025 23:00:00 GMT</pubDate>
 </item>
