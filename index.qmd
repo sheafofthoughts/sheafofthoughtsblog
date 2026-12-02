@@ -48,13 +48,6 @@ Topic
 
 ::: {.category-card}
 ::: {.category-card-top}
-Topic
-:::
-### [Arithmetic Geometry](posts.html#category=Arithmetic%20Geometry)
-:::
-
-::: {.category-card}
-::: {.category-card-top}
 Level
 :::
 ### [Introductory](posts.html#category=Introductory)

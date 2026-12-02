@@ -1,5 +1,19 @@
 [
   {
+    "listing": "/index.html",
+    "items": [
+      "/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html",
+      "/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html",
+      "/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html",
+      "/posts/interesting-facts/why-fermat-had-no-proof/why-fermat-had-no-proof.html",
+      "/posts/fermat-christmas-theorem/integer-congruences/integer-congruences.html",
+      "/posts/interesting-facts/chebotarev-corollaries/chebotarev-corollaries.html",
+      "/posts/fermat-christmas-theorem/howmanyprimes/how-many-primes.html",
+      "/posts/interesting-facts/ax-grothendieck/ax-grothendieck.html",
+      "/posts/fermat-christmas-theorem/introduction/introduction.html"
+    ]
+  },
+  {
     "listing": "/posts.html",
     "items": [
       "/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html",
@@ -20,20 +34,6 @@
       "/posts/fermat-christmas-theorem/howmanyprimes/how-many-primes.html",
       "/posts/fermat-christmas-theorem/integer-congruences/integer-congruences.html",
       "/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html"
-    ]
-  },
-  {
-    "listing": "/index.html",
-    "items": [
-      "/posts/talks/g_functions_geometry_diophantine_eq/g-functions-geometry-and-diophantine-applications.html",
-      "/posts/interesting-facts/etale-cohomology-curves/etale-cohomology-curves.html",
-      "/posts/fermat-christmas-theorem/proof-of-the-theorem/proof-of-the-theorem.html",
-      "/posts/interesting-facts/why-fermat-had-no-proof/why-fermat-had-no-proof.html",
-      "/posts/fermat-christmas-theorem/integer-congruences/integer-congruences.html",
-      "/posts/interesting-facts/chebotarev-corollaries/chebotarev-corollaries.html",
-      "/posts/fermat-christmas-theorem/howmanyprimes/how-many-primes.html",
-      "/posts/interesting-facts/ax-grothendieck/ax-grothendieck.html",
-      "/posts/fermat-christmas-theorem/introduction/introduction.html"
     ]
   }
 ]

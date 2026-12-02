@@ -3,7 +3,7 @@ title: "G-functions, geometry, and Diophantine applications"
 date: "2026-12-02"
 description: "From algebraic de Rham cohomology and periods to G-functions and a Diophantine finiteness argument."
 lang: en
-categories: [Arithmetic Geometry]
+categories: [Algebraic Geometry, Number Theory]
 toc: true
 format:
   html:
